@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_boq0,boq0,model_mep_boq,project.group_project_user,1,0,0,0
+access_boq1,boq1,model_mep_boq,project.group_project_manager,1,1,1,0
+access_boq2,boq2,model_mep_boq,stock.group_stock_user,1,0,0,0
+access_boq_line0,boq_line0,model_mep_boq_line,project.group_project_user,1,0,0,0
+access_boq_line1,boq_line1,model_mep_boq_line,project.group_project_manager,1,1,1,0
+access_boq_line2,boq_line2,model_mep_boq_line,stock.group_stock_user,1,0,0,0
+access_material_request0,material_request0,model_mep_material_request,project.group_project_user,1,1,1,0
+access_material_request1,material_request1,model_mep_material_request,project.group_project_manager,1,1,1,0
+access_material_request2,material_request2,model_mep_material_request,stock.group_stock_user,1,1,1,0
+access_material_line0,material_line0,model_mep_material_line,project.group_project_user,1,1,1,0
+access_material_line1,material_line1,model_mep_material_line,project.group_project_manager,1,1,1,0
+access_material_line2,material_line2,model_mep_material_line,stock.group_stock_user,1,1,1,0

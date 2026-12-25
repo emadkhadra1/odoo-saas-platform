@@ -1,0 +1,497 @@
+{
+  "spec_version": "1.0",
+  "description": "Synthetic demo seed contract, not native Odoo import; adapt against verified Odoo 20 ORM; money excludes demo tax",
+  "currency": "LYD",
+  "company": {
+    "key": "MEP_LIBYA",
+    "name": "MEP Libya Demo",
+    "country_code": "LY",
+    "city": "Tripoli",
+    "language": "ar",
+    "company_currency": "LYD",
+    "demo_no_external_mail": true
+  },
+  "partners": [
+    {
+      "key": "CLIENT_OMRAN",
+      "name": "شركة العمران (افتراضي)",
+      "type": "customer"
+    },
+    {
+      "key": "CLIENT_CONSULT",
+      "name": "عميل استشارات هندسية (افتراضي)",
+      "type": "customer"
+    },
+    {
+      "key": "VENDOR_A",
+      "name": "المورد أ - المعدات الكهربائية (افتراضي)",
+      "type": "vendor"
+    },
+    {
+      "key": "VENDOR_B",
+      "name": "المورد ب - التوريدات الكهروميكانيكية (افتراضي)",
+      "type": "vendor"
+    },
+    {
+      "key": "VENDOR_C",
+      "name": "المورد ج - إمدادات المشاريع (افتراضي)",
+      "type": "vendor"
+    },
+    {
+      "key": "SUBCON",
+      "name": "مقاول الاختبارات (افتراضي)",
+      "type": "vendor"
+    }
+  ],
+  "products": [
+    {
+      "sku": "MEP-SERVICE",
+      "name": "تنفيذ أعمال كهروميكانيكية",
+      "type": "service",
+      "sale_price": 500000,
+      "invoicing": "milestone"
+    },
+    {
+      "sku": "CONSULT-H",
+      "name": "استشارة هندسية بالساعة",
+      "type": "service",
+      "sale_price": 150,
+      "uom": "hour",
+      "invoicing": "timesheets"
+    },
+    {
+      "sku": "CBL-4X25",
+      "name": "كابل كهرباء 4×25",
+      "type": "stockable",
+      "uom": "meter",
+      "unit_cost": 18
+    },
+    {
+      "sku": "DB-125",
+      "name": "لوحة توزيع 125A",
+      "type": "stockable",
+      "uom": "unit",
+      "unit_cost": 16000
+    },
+    {
+      "sku": "AC-48",
+      "name": "وحدة تكييف 48K BTU",
+      "type": "stockable",
+      "uom": "unit",
+      "unit_cost": 4200
+    },
+    {
+      "sku": "PUMP-5",
+      "name": "مضخة 5kW",
+      "type": "stockable",
+      "uom": "unit",
+      "unit_cost": 8500
+    },
+    {
+      "sku": "SUB-TEST",
+      "name": "خدمة مقاول باطن واختبارات",
+      "type": "service",
+      "unit_cost": 12000
+    },
+    {
+      "sku": "SITE-EXP",
+      "name": "مصاريف نقل وموقع",
+      "type": "expense",
+      "unit_cost": 2200
+    }
+  ],
+  "employees": [
+    {
+      "key": "PM",
+      "name": "مدير المشروع (تجريبي)",
+      "department": "Engineering",
+      "role": "project_manager"
+    },
+    {
+      "key": "ENG",
+      "name": "مهندس كهرباء (تجريبي)",
+      "department": "Engineering",
+      "role": "engineer",
+      "hourly_cost": 100
+    },
+    {
+      "key": "SUP",
+      "name": "مشرف موقع (تجريبي)",
+      "department": "Operations",
+      "role": "site_supervisor",
+      "hourly_cost": 60
+    },
+    {
+      "key": "TECH",
+      "name": "فني كهرباء (تجريبي)",
+      "department": "Operations",
+      "role": "technician",
+      "hourly_cost": 40
+    },
+    {
+      "key": "STORE",
+      "name": "أمين مخزن (تجريبي)",
+      "department": "Warehouse",
+      "role": "storekeeper"
+    },
+    {
+      "key": "BUYER",
+      "name": "مسؤول مشتريات (تجريبي)",
+      "department": "Procurement",
+      "role": "procurement"
+    },
+    {
+      "key": "ACC",
+      "name": "محاسب (تجريبي)",
+      "department": "Finance",
+      "role": "accountant"
+    }
+  ],
+  "projects": [
+    {
+      "key": "MEP-001",
+      "name": "تجهيز مبنى إداري - طرابلس",
+      "customer_key": "CLIENT_OMRAN",
+      "manager_key": "PM",
+      "analytic_key": "MEP-001",
+      "scope": "Electrical, HVAC, plumbing, fire fighting, engineering",
+      "start_date": "2026-12-27",
+      "duration_days": 120,
+      "sales_order": {
+        "key": "SO-MEP-001",
+        "lines": [
+          {
+            "sku": "MEP-SERVICE",
+            "qty": 1,
+            "unit_price": 500000
+          }
+        ]
+      },
+      "budget": {
+        "total": 390000,
+        "materials": 200000,
+        "labor": 90000,
+        "subcontract": 75000,
+        "site_expenses": 25000
+      },
+      "milestones": [
+        {
+          "key": "MS-DESIGN",
+          "name": "التصميم والاعتماد",
+          "percent": 20,
+          "amount": 100000,
+          "planned_day": 20
+        },
+        {
+          "key": "MS-SUPPLY",
+          "name": "توريد المعدات",
+          "percent": 30,
+          "amount": 150000,
+          "planned_day": 45
+        },
+        {
+          "key": "MS-INSTALL",
+          "name": "التركيبات",
+          "percent": 40,
+          "amount": 200000,
+          "planned_day": 100
+        },
+        {
+          "key": "MS-HANDOVER",
+          "name": "الاختبار والتسليم",
+          "percent": 10,
+          "amount": 50000,
+          "planned_day": 120
+        }
+      ],
+      "task_stages": [
+        "جديد",
+        "تصميم",
+        "توريد",
+        "تنفيذ",
+        "اختبار",
+        "مكتمل"
+      ],
+      "tasks": [
+        {
+          "key": "T-DESIGN",
+          "name": "اعتماد الرسومات التنفيذية",
+          "start_offset_day": 0,
+          "end_offset_day": 20,
+          "owner": "ENG",
+          "milestone": "MS-DESIGN"
+        },
+        {
+          "key": "T-SUPPLY",
+          "name": "شراء واستلام المعدات",
+          "start_offset_day": 15,
+          "end_offset_day": 45,
+          "owner": "BUYER",
+          "milestone": "MS-SUPPLY"
+        },
+        {
+          "key": "T-ELEC",
+          "name": "التركيبات الكهربائية",
+          "start_offset_day": 35,
+          "end_offset_day": 90,
+          "owner": "TECH",
+          "milestone": "MS-INSTALL"
+        },
+        {
+          "key": "T-HVAC",
+          "name": "الميكانيكا والتكييف",
+          "start_offset_day": 45,
+          "end_offset_day": 100,
+          "owner": "SUP",
+          "milestone": "MS-INSTALL"
+        },
+        {
+          "key": "T-HANDOVER",
+          "name": "الاختبارات والتسليم",
+          "start_offset_day": 95,
+          "end_offset_day": 120,
+          "owner": "PM",
+          "milestone": "MS-HANDOVER"
+        }
+      ],
+      "boq": [
+        {
+          "sku": "CBL-4X25",
+          "qty": 1000,
+          "unit_cost": 18
+        },
+        {
+          "sku": "DB-125",
+          "qty": 2,
+          "unit_cost": 16000
+        },
+        {
+          "sku": "AC-48",
+          "qty": 10,
+          "unit_cost": 4200
+        },
+        {
+          "sku": "PUMP-5",
+          "qty": 2,
+          "unit_cost": 8500
+        }
+      ]
+    },
+    {
+      "key": "CONSULT-001",
+      "name": "استشارات تصميم وإشراف هندسي",
+      "customer_key": "CLIENT_CONSULT",
+      "manager_key": "PM",
+      "analytic_key": "CONSULT-001",
+      "sales_order": {
+        "key": "SO-CONSULT-001",
+        "lines": [
+          {
+            "sku": "CONSULT-H",
+            "qty": 40,
+            "unit_price": 150
+          }
+        ]
+      },
+      "tasks": [
+        {
+          "key": "T-CONSULT",
+          "name": "مراجعة المخططات والاستشارة",
+          "owner": "ENG"
+        }
+      ]
+    }
+  ],
+  "warehouses": {
+    "central": "WH/Stock",
+    "site": "SITE/MEP-001",
+    "consumption_location": "configure correct demo consumption location; not another internal transfer; document valuation and account policy",
+    "initial_stock": 0
+  },
+  "rfqs": [
+    {
+      "key": "RFQ-A",
+      "vendor_key": "VENDOR_A",
+      "lead_days": 5,
+      "lines": [
+        {
+          "sku": "CBL-4X25",
+          "qty": 1000,
+          "unit_price": 19.5
+        },
+        {
+          "sku": "DB-125",
+          "qty": 2,
+          "unit_price": 16000
+        }
+      ],
+      "total": 51500
+    },
+    {
+      "key": "RFQ-B",
+      "vendor_key": "VENDOR_B",
+      "lead_days": 7,
+      "selected": true,
+      "lines": [
+        {
+          "sku": "CBL-4X25",
+          "qty": 1000,
+          "unit_price": 18
+        },
+        {
+          "sku": "DB-125",
+          "qty": 2,
+          "unit_price": 16000
+        }
+      ],
+      "total": 50000
+    },
+    {
+      "key": "RFQ-C",
+      "vendor_key": "VENDOR_C",
+      "lead_days": 18,
+      "lines": [
+        {
+          "sku": "CBL-4X25",
+          "qty": 1000,
+          "unit_price": 17
+        },
+        {
+          "sku": "DB-125",
+          "qty": 2,
+          "unit_price": 16000
+        }
+      ],
+      "total": 49000
+    }
+  ],
+  "material_request": {
+    "key": "MR-001",
+    "project_key": "MEP-001",
+    "task_key": "T-ELEC",
+    "from_location": "WH/Stock",
+    "site": "SITE/MEP-001",
+    "lines": [
+      {
+        "sku": "CBL-4X25",
+        "qty": 600
+      },
+      {
+        "sku": "DB-125",
+        "qty": 1
+      }
+    ],
+    "reference_consumption_cost": 26800
+  },
+  "timesheets": [
+    {
+      "employee": "ENG",
+      "project": "MEP-001",
+      "task": "T-DESIGN",
+      "hours": 20,
+      "cost_per_hour": 100
+    },
+    {
+      "employee": "SUP",
+      "project": "MEP-001",
+      "task": "T-HVAC",
+      "hours": 20,
+      "cost_per_hour": 60
+    },
+    {
+      "employee": "TECH",
+      "project": "MEP-001",
+      "task": "T-ELEC",
+      "hours": 20,
+      "cost_per_hour": 40
+    },
+    {
+      "employee": "ENG",
+      "project": "CONSULT-001",
+      "task": "T-CONSULT",
+      "hours": 12,
+      "billable_rate": 150
+    }
+  ],
+  "financial": {
+    "project": "MEP-001",
+    "invoice": {
+      "key": "INV-MEP-01",
+      "milestone": "MS-DESIGN",
+      "total": 100000,
+      "received_payment": 60000,
+      "expected_residual": 40000
+    },
+    "vendor_bills": [
+      {
+        "key": "BILL-MAT-01",
+        "vendor": "VENDOR_B",
+        "rfq": "RFQ-B",
+        "total": 50000,
+        "cost_component": "stock_purchase_not_duplicate_operational_consumption"
+      },
+      {
+        "key": "BILL-SUB-01",
+        "vendor": "SUBCON",
+        "sku": "SUB-TEST",
+        "qty": 1,
+        "unit_price": 12000,
+        "total": 12000
+      }
+    ],
+    "expense": {
+      "key": "EXP-SITE-01",
+      "employee": "SUP",
+      "sku": "SITE-EXP",
+      "total": 2200
+    },
+    "consultancy_invoiceable": 1800
+  },
+  "progress_certificate_demo": {
+    "key": "CERT-001",
+    "project": "MEP-001",
+    "milestone": "MS-DESIGN",
+    "previous": 0,
+    "current": 100000,
+    "cumulative": 100000,
+    "retention": 0,
+    "advance_recovery": 0,
+    "net": 100000,
+    "state": "preview only OR linked to the single milestone invoice; NEVER duplicate invoice"
+  },
+  "expected_reference": {
+    "contract_value": 500000,
+    "cost_budget": 390000,
+    "target_profit": 110000,
+    "target_margin_pct": 22,
+    "consumed_materials": 26800,
+    "labor_cost": 4000,
+    "subcontract_cost": 12000,
+    "approved_site_expense": 2200,
+    "operational_consumed_cost": 45000,
+    "budget_utilization_pct": 11.53846154,
+    "posted_customer_invoice": 100000,
+    "reconciled_payment": 60000,
+    "customer_residual": 40000,
+    "indicative_billed_minus_cost": 55000,
+    "purchase_commitment_material": 50000,
+    "central_stock_after_transfer": {
+      "CBL-4X25": 400,
+      "DB-125": 1
+    },
+    "site_stock_before_consumption": {
+      "CBL-4X25": 600,
+      "DB-125": 1
+    },
+    "site_stock_after_consumption": {
+      "CBL-4X25": 0,
+      "DB-125": 0
+    },
+    "consultancy_sale_value": 6000,
+    "consultancy_invoiceable": 1800
+  },
+  "database_modes": {
+    "LIVE_DEMO": "baseline with confirmed sale, open RFQs, MR unfulfilled, milestone not marked reached, no selected purchase receipt or posted project milestone customer invoice",
+    "REFERENCE": "complete via business methods, valid stock moves, posted/reconciled accounting; no extra milestone invoice"
+  }
+}

@@ -1,0 +1,19 @@
+<odoo>
+<menuitem id="hub" name="MEP | المشاريع" sequence="2" groups="base.group_user"/>
+<record id="projects" model="ir.actions.act_window">
+<field name="name">MEP Projects</field><field name="res_model">project.project</field><field name="view_mode">list,form</field><field name="domain">[('mep_code','!=',False)]</field>
+</record>
+<menuitem id="projects_menu" parent="hub" action="projects"/>
+<record id="link0" model="ir.actions.act_window"><field name="name">العقود</field><field name="res_model">sale.order</field><field name="view_mode">list,form</field><field name="domain">[('client_order_ref','like','SO-')]</field></record>
+<menuitem id="menu0" parent="hub" action="link0"/>
+<record id="link1" model="ir.actions.act_window"><field name="name">عروض الشراء</field><field name="res_model">purchase.order</field><field name="view_mode">list,form</field><field name="domain">[('origin','like','RFQ-')]</field></record>
+<menuitem id="menu1" parent="hub" action="link1"/>
+<record id="link2" model="ir.actions.act_window"><field name="name">حركات المواد</field><field name="res_model">stock.picking</field><field name="view_mode">list,form</field><field name="domain">[]</field></record>
+<menuitem id="menu2" parent="hub" action="link2"/>
+<record id="link3" model="ir.actions.act_window"><field name="name">الساعات</field><field name="res_model">account.analytic.line</field><field name="view_mode">list,form</field><field name="domain">[('project_id','!=',False),('employee_id','!=',False)]</field></record>
+<menuitem id="menu3" parent="hub" action="link3"/>
+<record id="link4" model="ir.actions.act_window"><field name="name">الفواتير</field><field name="res_model">account.move</field><field name="view_mode">list,form</field><field name="domain">[('move_type','in',['out_invoice','in_invoice'])]</field></record>
+<menuitem id="menu4" parent="hub" action="link4"/>
+<record id="link5" model="ir.actions.act_window"><field name="name">المراحل</field><field name="res_model">project.milestone</field><field name="view_mode">list,form</field><field name="domain">[]</field></record>
+<menuitem id="menu5" parent="hub" action="link5"/>
+</odoo>
